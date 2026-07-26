@@ -1,0 +1,57 @@
+{
+  "document": "LS-PRD-AIS-001 golden results",
+  "contractVersion": "1.0",
+  "scenarioClockUtc": "2024-03-09T12:00:00.000Z",
+  "overviewCounts": {
+    "totalPayments": 6,
+    "releaseCandidate": 1,
+    "manualReview": 2,
+    "repairRequired": 1,
+    "rejected": 1,
+    "held": 1
+  },
+  "paymentDecisions": {
+    "PAY000001": "RELEASE_CANDIDATE",
+    "PAY000002": "MANUAL_REVIEW",
+    "PAY000003": "HELD",
+    "PAY000004": "REPAIR_REQUIRED",
+    "PAY000005": "REJECTED",
+    "PAY000006": "MANUAL_REVIEW"
+  },
+  "mustShowReasonCodes": {
+    "PAY000001": ["OK-001"],
+    "PAY000002": ["FRD-002", "DUP-002"],
+    "PAY000003": ["LIQ-001", "FRD-001"],
+    "PAY000004": ["VAL-002"],
+    "PAY000005": ["DUP-001", "APR-001"],
+    "PAY000006": ["WLS-002"]
+  },
+  "fraudScores": {
+    "PAY000001": 1200,
+    "PAY000002": 4500,
+    "PAY000003": 8200,
+    "PAY000005": 2100,
+    "PAY000006": 3100
+  },
+  "watchlist": {
+    "PAY000002": "ALIAS",
+    "PAY000006": "SIMILARITY"
+  },
+  "approvals": {
+    "PAY000005": { "sameActor": true, "maker": "USER_MAKER_05", "checker": "USER_MAKER_05" }
+  },
+  "reconciliation": {
+    "currencySpecific": true,
+    "noCrossCurrencyTotal": true,
+    "currencies": ["USD", "EUR", "GBP"]
+  },
+  "audit": {
+    "firstPreviousDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "chainLinked": true
+  },
+  "acceptance": [
+    "AT-01", "AT-02", "AT-03", "AT-04", "AT-05",
+    "AT-06", "AT-07", "AT-08", "AT-09", "AT-10",
+    "AT-11", "AT-12", "AT-13", "AT-14", "AT-15"
+  ]
+}

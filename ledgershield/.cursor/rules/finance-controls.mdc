@@ -1,0 +1,16 @@
+---
+description: Authoritative finance-control and monetary rules
+globs: python/**/*.{py,md},docs/**/*.md,scenarios/**/*,expected-results/**/*
+alwaysApply: false
+---
+
+# Finance Controls
+
+- Python owns all authoritative finance rules; Node never decides money or compliance.
+- Money: Python `int` minor units; `Decimal` only from strings/ints with explicit context.
+- Never use binary `float`/`Number` for business monetary decisions.
+- Currencies come from the synthetic catalog; never assume two decimal places.
+- Decision precedence: SYSTEM_OR_AUDIT_FAILURE > REJECTED > HELD > REPAIR_REQUIRED > MANUAL_REVIEW > RELEASE_CANDIDATE.
+- Every decision must retain contributing control results and reason codes.
+- Watchlist matching uses documented deterministic similarity only—no online model matching.
+- This system is decision support only; never claim real payment execution or regulatory completeness.

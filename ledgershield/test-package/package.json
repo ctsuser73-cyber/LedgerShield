@@ -1,0 +1,24 @@
+{
+  "name": "ledgershield-test-package",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated Playwright UI/API test package for LedgerShield (separate from offline assessed engine)",
+  "scripts": {
+    "start": "node harness/server.js",
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:positive": "playwright test --grep @positive",
+    "test:negative": "playwright test --grep @negative",
+    "test:regression": "playwright test --grep @regression",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report reports/html",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

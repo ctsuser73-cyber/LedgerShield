@@ -1,0 +1,13 @@
+---
+description: Synthetic data and privacy governance
+globs: synthetic-data/**/*,ai-studio-handoff/**/*,docs/**/*
+alwaysApply: false
+---
+
+# Data Governance
+
+- Use only synthetic workshop material. Never enter real banking, customer, payment, card, employee, or regulatory data.
+- Keep generated large datasets and archives out of Cursor context via `.cursorignore`.
+- AI Studio handoff packs must be sanitized, size-limited, and free of invented finance rules.
+- Do not mutate source synthetic inputs; write derived outputs under approved run directories.
+- Record every controlled defect in a deterministic defect manifest.

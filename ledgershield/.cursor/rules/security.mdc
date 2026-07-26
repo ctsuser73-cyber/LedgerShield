@@ -1,0 +1,15 @@
+---
+description: Security and adversarial-input handling
+globs: "{python,javascript,scripts}/**/*"
+alwaysApply: false
+---
+
+# Security
+
+- No production use of Python `socket`/`urllib`/`http.client`/`ftplib`/`smtplib`.
+- No production use of Node `http`/`https`/`net`/`tls`/`dgram`/`dns`/`fetch`.
+- Resolve paths under the repository root; reject traversal and repo-root wipe targets.
+- Bound input sizes; reject oversized remittance text and malformed encodings early.
+- Neutralize CSV formula injection in exported reports.
+- Audit chain mismatches must stop processing with exit code 7.
+- Temporary files stay under the approved run directory and rename atomically after validation.

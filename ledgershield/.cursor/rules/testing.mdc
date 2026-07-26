@@ -1,0 +1,15 @@
+---
+description: Testing and quality-gate expectations
+globs: "{python/test,javascript/test,scripts,expected-results,scenarios}/**/*"
+alwaysApply: false
+---
+
+# Testing
+
+- Prefer tests before implementation for controls and contracts.
+- Python: `unittest` under `python/test` with `test_*.py`.
+- Node: `node:test` under `javascript/test` with `*.test.js`.
+- Required categories: unit, contract, monetary boundary, golden, negative, security, determinism.
+- Never weaken tests to force a pass.
+- Formal runs: `.\scripts\build.ps1`, `.\scripts\test.ps1`, `.\scripts\check.ps1`.
+- Identical seed, virtual time, and scenario must yield identical logical hashes.

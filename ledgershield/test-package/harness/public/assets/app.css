@@ -1,0 +1,174 @@
+:root {
+  --bg: #0f1c24;
+  --panel: #162832;
+  --ink: #e8f1f4;
+  --muted: #9bb0b8;
+  --accent: #2bb0a6;
+  --warn: #d9a441;
+  --danger: #d65a5a;
+  --ok: #3cba8d;
+  --line: #2a3f4a;
+  --focus: #f0c75e;
+  font-family: "Segoe UI", "IBM Plex Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #1d3a44 0%, transparent 55%),
+    linear-gradient(180deg, #0c161c 0%, var(--bg) 40%, #122028 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--focus);
+  color: #111;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 0.75rem;
+  align-items: flex-start;
+}
+
+.brand-name {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.brand-sub { margin: 0.2rem 0 0; color: var(--muted); }
+
+.disclaimer {
+  margin: 0;
+  max-width: 18rem;
+  color: var(--warn);
+  border: 1px solid #6a5422;
+  background: #2a2414;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+.nav-btn:hover,
+.nav-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.nav-btn.is-active {
+  background: var(--accent);
+  color: #06201d;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.main { padding: 1.25rem 1.5rem 2.5rem; max-width: 1100px; }
+.view.is-hidden,
+.is-hidden { display: none !important; }
+
+h1 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+.lede { color: var(--muted); margin-top: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0.9rem;
+}
+.stat strong { display: block; font-size: 1.5rem; margin-top: 0.25rem; }
+
+.filter { display: grid; gap: 0.35rem; max-width: 20rem; margin: 1rem 0; }
+select, input, button {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+}
+button[type="submit"] {
+  background: var(--accent);
+  color: #06201d;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+button[type="submit"]:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; background: var(--panel); }
+th, td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr:focus-within { background: #1c333e; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+.badge-RELEASE_CANDIDATE { color: var(--ok); border-color: #2f6b55; }
+.badge-MANUAL_REVIEW { color: var(--warn); border-color: #6a5422; }
+.badge-REPAIR_REQUIRED { color: #8ec7ff; border-color: #355978; }
+.badge-REJECTED { color: var(--danger); border-color: #7a3434; }
+.badge-HELD { color: #f0a070; border-color: #7a4a2e; }
+
+.lookup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+.lookup label { display: grid; gap: 0.3rem; }
+
+.detail, #recon-panel > div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 1rem;
+  margin-top: 0.75rem;
+}
+.error { color: #ffb4b4; background: #3a1d1d; border: 1px solid #7a3434; padding: 0.7rem 0.85rem; }
+.empty { color: var(--muted); }
+
+.audit-list { padding-left: 1.2rem; }
+.audit-list li { margin-bottom: 0.75rem; }
+
+@media (max-width: 640px) {
+  .topbar { flex-direction: column; }
+  .disclaimer { max-width: none; }
+}

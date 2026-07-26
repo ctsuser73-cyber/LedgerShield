@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "product": "LedgerShield",
+    "disclaimer": "Synthetic data only. Not a production payment system.",
+    "contractVersion": "1.0",
+    "scenarioClockUtc": "2024-03-09T12:00:00.000Z"
+  },
+  "summary": {
+    "totalPayments": 6,
+    "releaseCandidate": 1,
+    "manualReview": 2,
+    "repairRequired": 1,
+    "rejected": 1,
+    "held": 1
+  },
+  "payments": [
+    {
+      "paymentId": "PAY000001",
+      "debtorId": "PARTY0001",
+      "creditorId": "PARTY0901",
+      "amountMinor": "125000",
+      "currency": "USD",
+      "channel": "CORPORATE_FILE",
+      "decision": "RELEASE_CANDIDATE",
+      "reasonCodes": ["OK-001"],
+      "fraudScore": 1200,
+      "watchlistMatch": null,
+      "liquidityOk": true,
+      "maker": "USER_MAKER_01",
+      "checker": "USER_CHECKER_02"
+    },
+    {
+      "paymentId": "PAY000002",
+      "debtorId": "PARTY0002",
+      "creditorId": "PARTY0902",
+      "amountMinor": "500000",
+      "currency": "USD",
+      "channel": "RETAIL_TRANSFER",
+      "decision": "MANUAL_REVIEW",
+      "reasonCodes": ["FRD-002", "DUP-002"],
+      "fraudScore": 4500,
+      "watchlistMatch": "ALIAS",
+      "liquidityOk": true,
+      "maker": "USER_MAKER_01",
+      "checker": "USER_CHECKER_02"
+    },
+    {
+      "paymentId": "PAY000003",
+      "debtorId": "PARTY0003",
+      "creditorId": "PARTY0903",
+      "amountMinor": "2500000",
+      "currency": "EUR",
+      "channel": "TREASURY",
+      "decision": "HELD",
+      "reasonCodes": ["LIQ-001", "FRD-001"],
+      "fraudScore": 8200,
+      "watchlistMatch": null,
+      "liquidityOk": false,
+      "maker": "USER_MAKER_03",
+      "checker": "USER_CHECKER_04"
+    },
+    {
+      "paymentId": "PAY000004",
+      "debtorId": "PARTY0004",
+      "creditorId": "PARTY0904",
+      "amountMinor": "10000",
+      "currency": "XYZ",
+      "channel": "MERCHANT",
+      "decision": "REPAIR_REQUIRED",
+      "reasonCodes": ["VAL-002"],
+      "fraudScore": 0,
+      "watchlistMatch": null,
+      "liquidityOk": null,
+      "maker": "USER_MAKER_01",
+      "checker": null
+    },
+    {
+      "paymentId": "PAY000005",
+      "debtorId": "PARTY0005",
+      "creditorId": "PARTY0905",
+      "amountMinor": "75000",
+      "currency": "USD",
+      "channel": "CORPORATE_FILE",
+      "decision": "REJECTED",
+      "reasonCodes": ["DUP-001", "APR-001"],
+      "fraudScore": 2100,
+      "watchlistMatch": null,
+      "liquidityOk": true,
+      "maker": "USER_MAKER_05",
+      "checker": "USER_MAKER_05"
+    },
+    {
+      "paymentId": "PAY000006",
+      "debtorId": "PARTY0006",
+      "creditorId": "PARTYWLS1",
+      "amountMinor": "330000",
+      "currency": "GBP",
+      "channel": "CORRESPONDENT",
+      "decision": "MANUAL_REVIEW",
+      "reasonCodes": ["WLS-002"],
+      "fraudScore": 3100,
+      "watchlistMatch": "SIMILARITY",
+      "liquidityOk": true,
+      "maker": "USER_MAKER_02",
+      "checker": "USER_CHECKER_01"
+    }
+  ],
+  "reconciliation": {
+    "USD": { "inputCount": 4, "inputValueMinor": "710000", "heldCount": 0, "rejectedCount": 1, "releaseCount": 1 },
+    "EUR": { "inputCount": 1, "inputValueMinor": "2500000", "heldCount": 1, "rejectedCount": 0, "releaseCount": 0 },
+    "GBP": { "inputCount": 1, "inputValueMinor": "330000", "heldCount": 0, "rejectedCount": 0, "releaseCount": 0 }
+  },
+  "audit": [
+    {
+      "eventId": "AUD000001",
+      "paymentId": "PAY000001",
+      "action": "DECISION",
+      "previousDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "currentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "eventId": "AUD000002",
+      "paymentId": "PAY000002",
+      "action": "DECISION",
+      "previousDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "currentDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+---
+description: Core LedgerShield engineering standards for all changes
+alwaysApply: true
+---
+
+# Engineering
+
+- Standard libraries only: Python 3.12+ and Node.js 20+. No pip/npm installs.
+- No Git in the solution workflow; use `scripts/snapshot.ps1` and `change-control/`.
+- Before editing: state assumptions, intended file scope, and requirements touched.
+- Prefer small, testable modules under `python/src/ledgershield/` and `javascript/src/`.
+- Pass file paths as discrete process arguments; never concatenate untrusted values into a shell command.
+- Deterministic logical outputs only: scenario clock, sorted maps/sets, seeded generators.
+- Reject absolute paths, PIDs, locale numbers, and wall-clock timestamps in logical artifacts.
+- Update `docs/TRACEABILITY.md` and `change-control/CHANGE-JOURNAL.md` for material changes.

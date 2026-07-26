@@ -1,0 +1,287 @@
+﻿{
+    "changeId":  "CR-001",
+    "description":  "Mission 1 final evidence pack including validation report",
+    "createdUtc":  "2026-07-26T13:29:41.0368849Z",
+    "repositoryRootName":  "ledgershield",
+    "requirementsAffected":  "FR-16,FR-17,NFR-11,Gate-1",
+    "expectedFileScope":  "Mission 1 documentation, repo scaffold, automation, precedence helpers",
+    "validationPlan":  ".\\scripts\\build.ps1; .\\scripts\\test.ps1; .\\scripts\\check.ps1",
+    "fileCount":  55,
+    "files":  [
+                  {
+                      "path":  ".cursor/rules/data-governance.mdc",
+                      "size":  626,
+                      "sha256":  "85e7bfd484055fbd1d271ecfa16b8e01d0f8a089a711b2dcb67a0961eef2319f"
+                  },
+                  {
+                      "path":  ".cursor/rules/engineering.mdc",
+                      "size":  832,
+                      "sha256":  "181b0a2068b28fc16cf0e0fa13a7b364058444048a486abc6a48e41b243388c6"
+                  },
+                  {
+                      "path":  ".cursor/rules/finance-controls.mdc",
+                      "size":  907,
+                      "sha256":  "da66a8a867e2f19f83c76232f490503bb6f2a0e623b33dcf9789327a7b5c18fe"
+                  },
+                  {
+                      "path":  ".cursor/rules/security.mdc",
+                      "size":  684,
+                      "sha256":  "302b0dd00b6aa28f44cd39d43fb6fe0fda3c136d66a737bec6f031c73d80cc55"
+                  },
+                  {
+                      "path":  ".cursor/rules/testing.mdc",
+                      "size":  657,
+                      "sha256":  "289f8644b3eb14a92730f156ce38898f8dd3c089f00379abb91ad7ce8d6dbd3a"
+                  },
+                  {
+                      "path":  ".cursorignore",
+                      "size":  221,
+                      "sha256":  "98035fccde5b045a9b5c6e386d31981843ca2ee12fce5d00a42caa9809aac503"
+                  },
+                  {
+                      "path":  "ai-studio-handoff/README.txt",
+                      "size":  66,
+                      "sha256":  "cba511a8b420726312d8745913b0bb467322dafb114b348d849d5f997cc709b7"
+                  },
+                  {
+                      "path":  "CAPSTONE-RUNBOOK.md",
+                      "size":  2792,
+                      "sha256":  "27b38bd88d1acbcfbe56d8bdb1b12c00c0abd561eac2bd7901ccf2957c6a933b"
+                  },
+                  {
+                      "path":  "change-control/CHANGE-JOURNAL.md",
+                      "size":  1375,
+                      "sha256":  "78ed2de4b26de582c18e6d1c545034d32d9b944d5a4b8ba2cee29e35de8a7b5a"
+                  },
+                  {
+                      "path":  "change-control/manifests/CR-001-20260726-185909.json",
+                      "size":  13612,
+                      "sha256":  "5674e15ff4e163a8f9105279372af04d8c0fba4e527d5a6574bb63baebe68a63"
+                  },
+                  {
+                      "path":  "docs/adr/ADR-TEMPLATE.md",
+                      "size":  154,
+                      "sha256":  "8135098365450d613b91c0562e83efc6448d199c3708f3f5698d5bad44d975dc"
+                  },
+                  {
+                      "path":  "docs/AI-STUDIO-HANDOFF.md",
+                      "size":  129,
+                      "sha256":  "2ba95cd51d56f927019cf0c6eadd8e18a27a8f42af5b696040e4517f8fa88830"
+                  },
+                  {
+                      "path":  "docs/ARCHITECTURE.md",
+                      "size":  1669,
+                      "sha256":  "9a86c1d4be1bbf27954f0c62d5a76c35d763c73abec1aeea5416b4d4d1ab9f78"
+                  },
+                  {
+                      "path":  "docs/DATA-CONTRACTS.md",
+                      "size":  1138,
+                      "sha256":  "2018d53d2a035f1b80d1bba5eedcae9e45a12fc16ea92af7eb10a42b28bb7a58"
+                  },
+                  {
+                      "path":  "docs/DECISION-RULES.md",
+                      "size":  627,
+                      "sha256":  "d563cb0592fac1fb76993d8820a6a809db34fe749454d9eb5f65d5a688a9c794"
+                  },
+                  {
+                      "path":  "docs/OPERATIONS-RUNBOOK.md",
+                      "size":  347,
+                      "sha256":  "7677d29569cb86ac9a7f3672b2545017c4f94ea0be1ba5f60938d941adea7fe4"
+                  },
+                  {
+                      "path":  "docs/PRD.md",
+                      "size":  11389,
+                      "sha256":  "57e621d68e85c2a7d1cdafde615c3902e6a12f7131e22d85396b04fbbfc3de62"
+                  },
+                  {
+                      "path":  "docs/REQUIREMENTS.md",
+                      "size":  13428,
+                      "sha256":  "73fb42e21913ab3fd7cd21b415b1830d7a2bf7ee71c53c1efe0c8bb7a4d9dfc1"
+                  },
+                  {
+                      "path":  "docs/SECURITY-MODEL.md",
+                      "size":  408,
+                      "sha256":  "8da9a3a8d8e1859850e612a95d8c4956f431afd96c9fd633881f0f7eaac69ded"
+                  },
+                  {
+                      "path":  "docs/TRACEABILITY.md",
+                      "size":  5038,
+                      "sha256":  "a84a710fa7aefa8380d6d202f8374e8d07b2097431d490036ed5a3904f4103b2"
+                  },
+                  {
+                      "path":  "expected-results/README.txt",
+                      "size":  69,
+                      "sha256":  "0dd2870131a00ecbd88cfea34b7f9e13875c92a9c46dbb863e3e1ffcb5a35a08"
+                  },
+                  {
+                      "path":  "javascript/src/cli.js",
+                      "size":  1586,
+                      "sha256":  "251d11b41271e9cdcf318301f1c29e8b9b3a1971a2f19b38b116d4e3a01f7a70"
+                  },
+                  {
+                      "path":  "javascript/src/lib/decisions.js",
+                      "size":  765,
+                      "sha256":  "20e1e10a7aa79504245481a364d7967f48ba5984e54b8c508a830434dbac135a"
+                  },
+                  {
+                      "path":  "javascript/src/verification/contract.js",
+                      "size":  926,
+                      "sha256":  "3f0b02c1bf75e76b8c52283a8791de46eed3452f0c064e428bb791e979564905"
+                  },
+                  {
+                      "path":  "javascript/src/verification/determinism.js",
+                      "size":  1038,
+                      "sha256":  "e458b3e53c13cd870269e1519c614d86fd795bda5dbbae9b54de2987dcf5fb2d"
+                  },
+                  {
+                      "path":  "javascript/test/decisions.test.js",
+                      "size":  1163,
+                      "sha256":  "6a44c529db89a4008398bf4d23d03489d37e15a904a8d753eef10e026d6f784d"
+                  },
+                  {
+                      "path":  "participant-evidence/01-ambiguity-register.md",
+                      "size":  7002,
+                      "sha256":  "a7f8ff915f0dd8bd4db0c8d508b95ed3b42ff8b908e4c125831a66c9afa24584"
+                  },
+                  {
+                      "path":  "participant-evidence/01-assumptions.md",
+                      "size":  4691,
+                      "sha256":  "c2367a17521cd905d02319e93ce7690439f994333d293649a7239f23280a8c05"
+                  },
+                  {
+                      "path":  "participant-evidence/01-validation-evidence.md",
+                      "size":  1275,
+                      "sha256":  "aa3a3d013e118173dbf9b357999e5d520697dc46c553f55b4e5f5e00e4109635"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/__init__.py",
+                      "size":  599,
+                      "sha256":  "9161f78c59cf468cc7b2823489649c9883fbfe39167b1bd290401a1778567626"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/approval/__init__.py",
+                      "size":  50,
+                      "sha256":  "8c555ff2d265fd40325c6b91dec689c75e6ace1f5ffd446968bba157c67f0125"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/audit/__init__.py",
+                      "size":  47,
+                      "sha256":  "d0afbfdd769c4908626f4baf95d1a1be707d94fd61353580ea019d3ca673efc9"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/contracts/__init__.py",
+                      "size":  425,
+                      "sha256":  "df2f12d36ef1bdf73b206416f088688a7add5a6b998efdd8fbff63c2355524a1"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/controls/__init__.py",
+                      "size":  50,
+                      "sha256":  "39b10f2cb4674140e3e2d887cf3f3edf9df7b5c02571a8de21072d37b74f3e0c"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/decision/__init__.py",
+                      "size":  857,
+                      "sha256":  "968b7b331331dafb52a794119c1508e7591f1e15eb25d6df1d550acabef6d883"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/ingestion/__init__.py",
+                      "size":  52,
+                      "sha256":  "bc25f06c4182b8ddaeb9d410f49eada8022f88481690bc512789985b91cbde9b"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/normalization/__init__.py",
+                      "size":  56,
+                      "sha256":  "86066e9c8279f67e962b53f1a375616ed09c941c56506f17c935996c2368f9be"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/reconciliation/__init__.py",
+                      "size":  56,
+                      "sha256":  "0679d44dc56952601f81135ca28111c23238c54e5bac04986464ad6563ca384c"
+                  },
+                  {
+                      "path":  "python/src/ledgershield/validation/__init__.py",
+                      "size":  53,
+                      "sha256":  "5f8af888efe073591be30c5384c42b254401b0cf975ba5d647c6057468a67758"
+                  },
+                  {
+                      "path":  "python/test/test_decision_precedence.py",
+                      "size":  2849,
+                      "sha256":  "0a5f07328d23021fcfe89fda9acfd537720fd2f80a7923cdc1e0b4d16dd5b2a1"
+                  },
+                  {
+                      "path":  "python/test/test_mission1_artifacts.py",
+                      "size":  4168,
+                      "sha256":  "de5ae78778213f1212dd1461f75b5826843ee792c5ccae4aa8d17d1e51fdbe78"
+                  },
+                  {
+                      "path":  "README.md",
+                      "size":  2653,
+                      "sha256":  "6a36cd67d220444272ce3f5ecbf8e192a3ae1b1181b2b9d38b20b7085b7bab74"
+                  },
+                  {
+                      "path":  "scenarios/README.txt",
+                      "size":  52,
+                      "sha256":  "76848fa82d6f3998c1871f24112207b3dc49a3185d5920789d532e55e6c9019f"
+                  },
+                  {
+                      "path":  "scripts/benchmark.ps1",
+                      "size":  105,
+                      "sha256":  "f385916cc18eab133a00dac2c16d8b489781ad67c584cd497313a0f9a07ed60e"
+                  },
+                  {
+                      "path":  "scripts/build.ps1",
+                      "size":  1442,
+                      "sha256":  "874e75bde3d2c0e578cc28d46fd5cc5de53407c8a314e4895b15d8b71da7ad07"
+                  },
+                  {
+                      "path":  "scripts/check.ps1",
+                      "size":  4202,
+                      "sha256":  "64742666e76b03acabb04bdeba8f395a6e76d4373f5255ba939257cca1c676d9"
+                  },
+                  {
+                      "path":  "scripts/generate-data.ps1",
+                      "size":  112,
+                      "sha256":  "d249431db37f337f357d92d3998fed5a34d91af964e5bf12421ce413dfb9d56e"
+                  },
+                  {
+                      "path":  "scripts/lib/Resolve-Toolchain.ps1",
+                      "size":  1299,
+                      "sha256":  "234ab1f67957e9382144b1574e2b1996646ba6e10f92e7a9b38a4d26c649912d"
+                  },
+                  {
+                      "path":  "scripts/package-ai-studio.ps1",
+                      "size":  88,
+                      "sha256":  "1bd672d6e21f8f9c9c1bd6b59c159af46fd4abdcba221556b6060eb59db666a9"
+                  },
+                  {
+                      "path":  "scripts/reset-generated.ps1",
+                      "size":  1221,
+                      "sha256":  "532cfa9b626b6c13d8b381930863721f0e2d82b14cdae2e04d51292dfc3ed6b6"
+                  },
+                  {
+                      "path":  "scripts/restore-snapshot.ps1",
+                      "size":  430,
+                      "sha256":  "b2b46c0d9ddb6b91f2384499b67422324aadfcefb25322cf6f61e7b154f96e7c"
+                  },
+                  {
+                      "path":  "scripts/run-scenario.ps1",
+                      "size":  111,
+                      "sha256":  "ee94a3d1628ba8662da2e8b98d0290ca2a1381d442bcc6f0df0bdda81fff71ec"
+                  },
+                  {
+                      "path":  "scripts/snapshot.ps1",
+                      "size":  2634,
+                      "sha256":  "3f7d62ebe1af571677c83e5a50bbaa3449fbc8f0ff219aa87929371aa6787a6a"
+                  },
+                  {
+                      "path":  "scripts/test.ps1",
+                      "size":  1304,
+                      "sha256":  "7bad48220569fc7fbd7fcae22c09d2016dd67233a919ecdd7d656257c36cdc67"
+                  },
+                  {
+                      "path":  "synthetic-data/generated/README.txt",
+                      "size":  141,
+                      "sha256":  "190bd87cab58f55095e8ee14ee05a079ea5cdeb181a844456ade7fce4c491923"
+                  }
+              ]
+}

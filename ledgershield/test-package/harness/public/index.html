@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LedgerShield Payment Risk Operations Console</title>
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <p class="brand-name" id="brand-name">LedgerShield</p>
+      <p class="brand-sub">Payment Risk Operations Console</p>
+    </div>
+    <p class="disclaimer" role="note" data-testid="synthetic-disclaimer">
+      Synthetic data only. Not a production payment system.
+    </p>
+  </header>
+
+  <nav class="nav" aria-label="Primary">
+    <button type="button" class="nav-btn is-active" data-view="overview">Executive overview</button>
+    <button type="button" class="nav-btn" data-view="queue">Operations queue</button>
+    <button type="button" class="nav-btn" data-view="detail">Payment detail</button>
+    <button type="button" class="nav-btn" data-view="reconciliation">Reconciliation</button>
+    <button type="button" class="nav-btn" data-view="audit">Audit timeline</button>
+  </nav>
+
+  <main id="main" class="main">
+    <section id="view-overview" class="view" aria-labelledby="overview-heading">
+      <h1 id="overview-heading">Executive risk overview</h1>
+      <p class="lede">Decision counts from the latest synthetic scenario run.</p>
+      <div class="stats" id="summary-stats" aria-live="polite"></div>
+    </section>
+
+    <section id="view-queue" class="view is-hidden" aria-labelledby="queue-heading">
+      <h1 id="queue-heading">Payment operations queue</h1>
+      <label class="filter">
+        Filter by decision
+        <select id="decision-filter" aria-label="Filter by decision">
+          <option value="">All</option>
+          <option value="RELEASE_CANDIDATE">RELEASE_CANDIDATE</option>
+          <option value="MANUAL_REVIEW">MANUAL_REVIEW</option>
+          <option value="REPAIR_REQUIRED">REPAIR_REQUIRED</option>
+          <option value="REJECTED">REJECTED</option>
+          <option value="HELD">HELD</option>
+        </select>
+      </label>
+      <div class="table-wrap">
+        <table id="payments-table">
+          <thead>
+            <tr>
+              <th scope="col">Payment</th>
+              <th scope="col">Currency</th>
+              <th scope="col">Amount (minor)</th>
+              <th scope="col">Decision</th>
+              <th scope="col">Reasons</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="queue-empty" class="empty is-hidden">No payments match this filter.</p>
+    </section>
+
+    <section id="view-detail" class="view is-hidden" aria-labelledby="detail-heading">
+      <h1 id="detail-heading">Payment detail</h1>
+      <form id="lookup-form" class="lookup">
+        <label for="payment-id-input">Payment ID</label>
+        <input id="payment-id-input" name="paymentId" type="text" autocomplete="off" required placeholder="PAY000001" />
+        <button type="submit">Load payment</button>
+      </form>
+      <p id="detail-error" class="error is-hidden" role="alert"></p>
+      <article id="detail-panel" class="detail is-hidden" aria-live="polite"></article>
+    </section>
+
+    <section id="view-reconciliation" class="view is-hidden" aria-labelledby="recon-heading">
+      <h1 id="recon-heading">Reconciliation</h1>
+      <p class="lede">Totals remain currency-specific. No cross-currency rollup.</p>
+      <div id="recon-panel"></div>
+    </section>
+
+    <section id="view-audit" class="view is-hidden" aria-labelledby="audit-heading">
+      <h1 id="audit-heading">Audit timeline</h1>
+      <ol id="audit-list" class="audit-list"></ol>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
