@@ -1,46 +1,88 @@
-﻿# LedgerShield — AI Studio Paste PRD (Functional Runnable App)
+﻿# Product Requirements Document (Azure DevOps Style)
+
+## Work item header
 
 | Field | Value |
 |---|---|
-| Document ID | LS-PRD-AIS-PASTE-001 |
-| Version | **2.0.0** |
-| Product | LedgerShield Payment Risk Operations Console |
-| Goal | **Functional app with run options** — interactive console, not a static mock |
-| Data authority | Embedded `APP_DATA` JSON below (sole in-app data source) |
-| Contract | `1.0` · Scenario clock UTC `2024-03-09T12:00:00.000Z` |
-| Classification | Synthetic training UI only — **not** a production payment system |
+| **Work Item Type** | Epic |
+| **ID** | LS-EPIC-1000 |
+| **Title** | LedgerShield Payment Risk Operations Console — Functional Runnable App |
+| **State** | Committed |
+| **Reason** | Implementation started |
+| **Priority** | 1 |
+| **Severity** | 2 - High |
+| **Value Area** | Business |
+| **Area Path** | LedgerShield\AI-Studio-Prototype |
+| **Iteration Path** | LedgerShield\Sprint-Phase-C |
+| **Tags** | `prd`; `ai-studio`; `synthetic-data`; `functional-app`; `run-options`; `ado-style` |
+| **Document ID** | LS-PRD-AIS-PASTE-001 |
+| **Version** | **3.0.0** |
+| **Contract** | `1.0` |
+| **Scenario clock (UTC)** | `2024-03-09T12:00:00.000Z` |
+| **Classification** | Synthetic training UI only — **not** a production payment system |
 
-> **Builder hard rules:** Use **only** this document. Do **not** invent finance fields, business rules, thresholds, regulatory claims, auth, databases, or live network services. Embed the JSON in §19 as the only data store. The UI **displays** pre-computed decisions; it does not become a new decision engine.
+### Description
+
+Build a **functional, runnable** multi-view web console that displays **pre-computed** synthetic payment-control decisions so analysts can triage risk, inspect evidence, reconcile by currency, and review a hash-chained audit timeline.
+
+**Builder hard rules (non-negotiable):** Use **only** this PRD. Do **not** invent finance fields, business rules, thresholds, regulatory claims, authentication, databases, or live network services. Embed § **Data Contract / APP_DATA** as the sole in-app store. The UI **displays** decisions; it is not a new decision engine.
+
+### Business objective
+
+Enable Google AI Studio (and local harness) delivery of an interactive operations console that passes acceptance test cases TC-AT-01…TC-AT-15 without inventing controls.
 
 ---
 
-## 0. Run options (how to run)
+## Definition of Ready (DoR)
 
-### Option A — Google AI Studio (Build / preview)
+- [x] Epic + Features + User Stories with Acceptance Criteria documented  
+- [x] Golden sample data embedded (`APP_DATA`)  
+- [x] Run options documented (Studio / harness / engine gates)  
+- [x] Out-of-scope and security constraints explicit  
+- [x] Traceability from stories → screens → test cases  
 
-1. Open [Google AI Studio](https://aistudio.google.com/) → **Build** mode (or equivalent app builder).
-2. Paste **this entire file** as the product requirements / build brief.
-3. Instruct the model: *“Build a functional multi-view web app per this PRD; embed §19 JSON as APP_DATA; wire all 10 views and interactions.”*
-4. Use Studio **Preview / Run** to operate the app: navigate views, filter queue, open payment detail, open Fraud/Watchlist/Monitoring/Liquidity/Approvals tabs.
-5. Manually verify acceptance tests AT-01…AT-15 (§17).
-6. Export or screenshot for fidelity notes — do not claim regulatory completeness.
+## Definition of Done (DoD)
 
-### Option B — Local Playwright harness (functional reference app)
+- [ ] All 10 views navigable in Preview/Run  
+- [ ] Filter, detail lookup, and evidence tabs work against `APP_DATA`  
+- [ ] Disclaimer visible on every view  
+- [ ] TC-AT-01…TC-AT-15 manually verified  
+- [ ] No invented fields/rules beyond this PRD  
+- [ ] Amounts remain minor-unit **strings**; no cross-currency FX total  
+
+---
+
+## Run / release configurations (ADO-style)
+
+| Config ID | Name | Environment | How to run | Exit criteria |
+|---|---|---|---|---|
+| **RC-A** | Google AI Studio Preview | AI Studio Build | Paste this entire PRD → Build → **Preview/Run** | TC-AT-01…15 pass manually |
+| **RC-B** | Local Playwright harness | Developer workstation | See commands below | `npm test` green (34 tests) |
+| **RC-C** | Offline engine gates | Assessed engine tree | See commands below | `build.ps1` / `test.ps1` / `check.ps1` green |
+
+### RC-A — Google AI Studio
+
+1. Open Google AI Studio → **Build** mode.  
+2. Paste **this entire file**.  
+3. Prompt: *Build a functional multi-view web app per this ADO PRD; embed APP_DATA; wire all Features/User Stories.*  
+4. Use **Preview / Run**.  
+5. Execute Test Cases TC-AT-01…TC-AT-15.
+
+### RC-B — Local harness
 
 ```powershell
 cd ledgershield\test-package
 npm install
 npm run install:browsers
 npm start
+# http://127.0.0.1:4173
+npm test
+npm run test:positive
+npm run test:negative
+npm run test:regression
 ```
 
-- UI + API: **http://127.0.0.1:4173**
-- Full suite: `npm test`
-- By layer: `npm run test:api` · `npm run test:ui`
-- By tag: `npm run test:positive` · `npm run test:negative` · `npm run test:regression`
-- Report: `npm run report`
-
-### Option C — Offline engine quality gates (assessed finance engine)
+### RC-C — Offline engine gates
 
 ```powershell
 cd ledgershield
@@ -49,76 +91,259 @@ cd ledgershield
 .\scripts\check.ps1
 ```
 
-Phase B: no third-party deps in `python/` / `javascript/src/`. `test-package/` is the only npm tree.
+> `test-package/` is the only npm tree. Assessed `python/` and `javascript/src/` remain standard-library only.
 
 ---
 
-## 1. Product one-liner
+## Work item hierarchy
 
-An **interactive** operations console that loads synthetic payment-control results and lets analysts triage queues, inspect fraud/watchlist/liquidity/approval evidence, reconcile by currency, and review a hash-chained audit timeline.
+```text
+LS-EPIC-1000  LedgerShield Payment Risk Operations Console
+├── LS-FEAT-1100  Shell, branding & navigation
+├── LS-FEAT-1200  Executive overview & operations queue
+├── LS-FEAT-1300  Payment detail & evidence panels
+├── LS-FEAT-1400  Reconciliation & audit timeline
+├── LS-FEAT-1500  Accessibility, security & validation
+└── LS-FEAT-1600  Run-options discoverability
+```
 
 ---
 
-## 2. Functional behavior (must work when Run/Preview)
+## Features & User Stories
 
-| Capability | Required behavior |
+### Feature LS-FEAT-1100 — Shell, branding & navigation
+
+| Field | Value |
 |---|---|
-| Navigation | Persistent nav; switch all 10 views without reload errors |
-| Overview | Render counts from `summary` exactly |
-| Queue | List all 6 payments; filter by decision; empty state when zero rows |
-| Open detail | Click/keyboard row → detail for that `paymentId` |
-| Lookup | Form loads payment by ID; unknown ID → `role="alert"` error |
-| Detail tabs | Fraud / Watchlist / Monitoring / Liquidity / Approvals for selected payment |
-| Empty panels | Clear empty copy when no fraud/watchlist/alerts/liquidity/approval row |
-| Reconciliation | Three currency panels; **no** cross-currency total control |
-| Audit | Chronological events; show digest chain |
-| Disclaimer | Visible on **every** view |
-| State | Client-side only; filter/lookup over in-memory `APP_DATA` |
+| **State** | New |
+| **Priority** | 1 |
+| **Area Path** | LedgerShield\AI-Studio-Prototype\UX |
 
-**Run affordances in UI (recommended):** subtle footer or Help panel listing Options A/B/C from §0 (Studio preview vs local harness vs engine gates) — informational only.
+#### User Story LS-US-1101 — Persistent primary navigation
+
+**As an** operations analyst  
+**I want** persistent navigation across all 10 views  
+**So that** I can triage without losing context  
+
+**Acceptance Criteria**
+
+1. Given the app is running, When I open any view, Then a primary nav lists all 10 screens.  
+2. Given I select a nav item, When the view changes, Then no reload error occurs and disclaimer remains visible.  
+3. Given first viewport, When page loads, Then **LedgerShield** is hero-level brand (not nav-only) with subtitle *Payment Risk Operations Console*.
+
+#### User Story LS-US-1102 — Synthetic disclaimer always on
+
+**As a** compliance reviewer  
+**I want** a permanent synthetic-data disclaimer  
+**So that** the prototype is never mistaken for production  
+
+**Acceptance Criteria**
+
+1. Given any of the 10 views, When rendered, Then text equals: `Synthetic data only. Not a production payment system.`  
+2. Linked test: **TC-AT-11**.
+
+**Visual constraints:** Deep teal/slate ops look; distinct decision badges; avoid purple gradients / cream-serif / broadsheet clichés.
 
 ---
 
-## 3. Scope lock
+### Feature LS-FEAT-1200 — Executive overview & operations queue
 
-### In scope — exactly 10 views
+| Field | Value |
+|---|---|
+| **State** | New |
+| **Priority** | 1 |
 
-1. Executive risk overview  
-2. Payment operations queue  
-3. Payment detail  
-4. Fraud-risk explanation  
-5. Synthetic watchlist review  
-6. Transaction-monitoring alerts  
-7. Liquidity and exposure  
-8. Approval exceptions  
-9. Reconciliation  
-10. Audit timeline  
+#### User Story LS-US-1201 — Overview counts from APP_DATA
+
+**As an** executive viewer  
+**I want** exact decision counts  
+**So that** I trust the synthetic scenario snapshot  
+
+**Acceptance Criteria**
+
+1. Given `APP_DATA.summary`, When Overview loads, Then counts are Total **6**, RC **1**, MR **2**, Repair **1**, Rejected **1**, Held **1**.  
+2. Given scenario clock, When blurb shows, Then it references `2024-03-09T12:00:00.000Z`.  
+3. Given Overview, When I activate CTA, Then I navigate to Queue.  
+4. Linked test: **TC-AT-01**.
+
+#### User Story LS-US-1202 — Filterable operations queue
+
+**As an** operations analyst  
+**I want** to list and filter payments by decision  
+**So that** I can triage holds and rejects  
+
+**Acceptance Criteria**
+
+1. Given APP_DATA payments, When Queue opens, Then all six IDs PAY000001–PAY000006 appear.  
+2. Given columns Payment, Currency, Amount (minor), Decision badge, Reasons, Channel, When rendered, Then values match APP_DATA (amounts as strings).  
+3. Given filter = `HELD`, When applied, Then only PAY000003 remains.  
+4. Given a filter with zero rows, When applied, Then empty-state copy shows (no crash).  
+5. Given a row, When activated by click or keyboard (Enter/Space), Then Payment Detail opens for that `paymentId`.  
+6. Linked tests: **TC-AT-02**, **TC-AT-04**, **TC-AT-12**, **TC-AT-14**.
+
+---
+
+### Feature LS-FEAT-1300 — Payment detail & evidence panels
+
+| Field | Value |
+|---|---|
+| **State** | New |
+| **Priority** | 1 |
+
+#### User Story LS-US-1301 — Payment detail + lookup
+
+**As an** operations analyst  
+**I want** payment detail by ID  
+**So that** I can inspect a single instruction  
+
+**Acceptance Criteria**
+
+1. Given PAY000001, When detail opens, Then decision `RELEASE_CANDIDATE`, amountMinor `125000`, currency `USD`.  
+2. Given unknown ID, When lookup submitted, Then `role="alert"` error and no fabricated record.  
+3. Given detail, When shown, Then tabs/links exist for Fraud, Watchlist, Monitoring, Liquidity, Approvals.  
+4. Linked tests: **TC-AT-03**, **TC-AT-13**.
+
+#### User Story LS-US-1302 — Fraud-risk explanation
+
+**As a** fraud analyst  
+**I want** score, band, and factor table  
+**So that** I can explain the outcome  
+
+**Acceptance Criteria**
+
+1. Given PAY000003, When Fraud panel opens, Then score **8200**, band HOLD, reason **FRD-001**, factors from APP_DATA.  
+2. Given no fraud row for a payment, When panel opens, Then empty copy (not invented factors).  
+3. Display bands only: `<4000` LOW · `4000–6999` REVIEW · `≥7000` HOLD.  
+4. Linked test: **TC-AT-05**.
+
+#### User Story LS-US-1303 — Synthetic watchlist review
+
+**As a** compliance analyst  
+**I want** match class and evidence  
+**So that** ambiguous matches are not silently cleared  
+
+**Acceptance Criteria**
+
+1. Given PAY000006, When Watchlist opens, Then `SIMILARITY`, `WLS-002`, evidence tokens shown.  
+2. Given ALIAS/SIMILARITY, When displayed, Then decision is not auto-changed to RELEASE_CANDIDATE.  
+3. Given panel, When shown, Then copy states synthetic list only — not a real sanctions authority.  
+4. Linked test: **TC-AT-06**.
+
+#### User Story LS-US-1304 — Monitoring, liquidity, approvals
+
+**As a** control reviewer  
+**I want** monitoring alerts, liquidity evidence, and approval exceptions  
+**So that** holds/rejects are explainable  
+
+**Acceptance Criteria**
+
+1. Given PAY000002 / PAY000003, When Monitoring opens, Then ALT-001 / ALT-002 respectively; else empty: “No monitoring alerts for this payment.”  
+2. Given PAY000003 Liquidity, When opened, Then availableMinor `1000000` < requiredMinor `2500000`, `liquidityOk` false, **LIQ-001**.  
+3. Given PAY000005 Approvals, When opened, Then sameActor true, maker=checker `USER_MAKER_05`, **APR-001**, decision REJECTED.  
+4. Given PAY000004, When detail opens, Then REPAIR_REQUIRED, currency XYZ, **VAL-002** — do not invent decimal scale.  
+5. Linked tests: **TC-AT-07**, **TC-AT-08**.
+
+---
+
+### Feature LS-FEAT-1400 — Reconciliation & audit timeline
+
+| Field | Value |
+|---|---|
+| **State** | New |
+| **Priority** | 1 |
+
+#### User Story LS-US-1401 — Currency-specific reconciliation
+
+**As a** treasury analyst  
+**I want** per-currency totals only  
+**So that** I never mis-sum FX  
+
+**Acceptance Criteria**
+
+1. Given Reconciliation view, When opened, Then USD, EUR, GBP panels exist with APP_DATA totals.  
+2. Given UI, When inspected, Then **no** cross-currency grand-total control exists.  
+3. Banner text includes: totals remain currency-specific / no cross-currency rollup.  
+4. Linked test: **TC-AT-09**.
+
+#### User Story LS-US-1402 — Audit digest chain
+
+**As an** auditor  
+**I want** a hash-chained event timeline  
+**So that** I can see integrity linkage  
+
+**Acceptance Criteria**
+
+1. Given Audit view, When opened, Then AUD000001 and AUD000002 appear chronologically.  
+2. Given first event, When inspected, Then `previousDigest` is 64 zero hex chars.  
+3. Given second event, When inspected, Then `previousDigest` equals first `currentDigest`.  
+4. Linked test: **TC-AT-10**.
+
+---
+
+### Feature LS-FEAT-1500 — Accessibility, security & validation
+
+| Field | Value |
+|---|---|
+| **State** | New |
+| **Priority** | 2 |
+
+#### User Story LS-US-1501 — Accessibility baseline
+
+**Acceptance Criteria:** Skip link; labeled inputs; keyboard nav; visible focus; readable contrast; empty states; narrow-screen stack/scroll; not placeholder-only labels. Linked: **TC-AT-14**.
+
+#### User Story LS-US-1502 — Security & data rules
+
+**Acceptance Criteria:** In-memory data only; no secrets/PII; fictional IDs; no live finance endpoints; lookup does not read filesystem; if CSV export added, neutralize cells starting with `= + - @`. Exact decision enums only; money as canonical integer strings `^(0|-[1-9][0-9]*|[1-9][0-9]*)$`; never float math. Linked: **TC-AT-15**.
+
+---
+
+### Feature LS-FEAT-1600 — Run-options discoverability
+
+| Field | Value |
+|---|---|
+| **State** | New |
+| **Priority** | 3 |
+
+#### User Story LS-US-1601 — In-app run options help
+
+**As a** platform operator  
+**I want** a Help/Run-options drawer listing RC-A / RC-B / RC-C  
+**So that** reviewers know how to run Studio vs local harness vs engine gates  
+
+**Acceptance Criteria:** Informational only; does not call external systems.
+
+---
+
+## Scope
+
+### In scope (exactly 10 Product Backlog screens)
+
+| Screen ID | Title | Parent Feature |
+|---|---|---|
+| S01 | Executive risk overview | LS-FEAT-1200 |
+| S02 | Payment operations queue | LS-FEAT-1200 |
+| S03 | Payment detail | LS-FEAT-1300 |
+| S04 | Fraud-risk explanation | LS-FEAT-1300 |
+| S05 | Synthetic watchlist review | LS-FEAT-1300 |
+| S06 | Transaction-monitoring alerts | LS-FEAT-1300 |
+| S07 | Liquidity and exposure | LS-FEAT-1300 |
+| S08 | Approval exceptions | LS-FEAT-1300 |
+| S09 | Reconciliation | LS-FEAT-1400 |
+| S10 | Audit timeline | LS-FEAT-1400 |
 
 ### Out of scope
 
 - Real payment rails / banks / live watchlists / regulators  
 - Login, SSO, secrets, API keys, databases, external fetch  
-- Inventing scores, thresholds, or decisions not in §19  
-- Cross-currency FX totals (no rate supplied → never combine)  
-- Claiming legal/regulatory completeness  
+- Inventing scores/thresholds/decisions not in APP_DATA  
+- Cross-currency FX totals (no rate supplied)  
+- Claims of legal/regulatory completeness  
 
 ---
 
-## 4. Branding & visual
+## Decision vocabulary (controlled list)
 
-| Rule | Requirement |
-|---|---|
-| Brand | **LedgerShield** hero-level (not nav-only) |
-| Subtitle | Payment Risk Operations Console |
-| Disclaimer | `Synthetic data only. Not a production payment system.` |
-| Look | Deep teal/slate ops atmosphere; distinct decision badges |
-| Avoid | Generic purple gradients, cream-serif terracotta, broadsheet clichés |
-
----
-
-## 5. Decision vocabulary (exact strings)
-
-| Decision | Badge intent |
+| Allowed value | Badge intent |
 |---|---|
 | `RELEASE_CANDIDATE` | Calm green |
 | `MANUAL_REVIEW` | Amber |
@@ -126,55 +351,10 @@ An **interactive** operations console that loads synthetic payment-control resul
 | `REJECTED` | Red |
 | `HELD` | Orange |
 
-Precedence (reference panel only — do not recompute):
+**Precedence (reference panel only — do not recompute):**  
+`SYSTEM_OR_AUDIT_FAILURE > REJECTED > HELD > REPAIR_REQUIRED > MANUAL_REVIEW > RELEASE_CANDIDATE`
 
-```text
-SYSTEM_OR_AUDIT_FAILURE > REJECTED > HELD > REPAIR_REQUIRED > MANUAL_REVIEW > RELEASE_CANDIDATE
-```
-
-Fraud bands (display only): `<4000` LOW · `4000–6999` REVIEW (`FRD-002`) · `≥7000` HOLD (`FRD-001`).
-
----
-
-## 6. Screen map & interactions
-
-| ID | View | Must show / do |
-|---|---|---|
-| S01 | Overview | Six counts; blurb with scenario clock; CTA → Queue |
-| S02 | Queue | Columns: Payment, Currency, Amount (minor), Decision, Reasons, Channel; filter select; row → S03 |
-| S03 | Detail | Full payment fields + tabs to S04–S08 |
-| S04 | Fraud | Score, band, factor table from `fraudExplanations` |
-| S05 | Watchlist | Match class, evidence; copy: synthetic list only, not a real sanctions authority |
-| S06 | Monitoring | Alerts for payment; else “No monitoring alerts for this payment.” |
-| S07 | Liquidity | available/required/limits as **strings**; highlight LIQ-001 |
-| S08 | Approvals | maker/checker + sameActor / missingApproval / afterCutoff / replayDetected chips |
-| S09 | Reconciliation | USD / EUR / GBP; banner: currency-specific, no cross-currency rollup |
-| S10 | Audit | Events; first `previousDigest` = 64 zeros; chain link visible |
-
----
-
-## 7. User flows (verify on Run)
-
-1. **Triage:** Overview → filter HELD → only PAY000003 → Fraud 8200 + Liquidity LIQ-001  
-2. **Watchlist:** PAY000006 → SIMILARITY / WLS-002 → never auto-clear to release  
-3. **SoD:** PAY000005 → REJECTED / APR-001 / maker === checker  
-4. **Repair:** PAY000004 → REPAIR_REQUIRED / XYZ / VAL-002 → do not invent decimals  
-5. **Recon:** S09 → three currencies, no grand FX total  
-6. **Audit:** S10 → zero digest → chain to second event  
-7. **Errors:** empty filter state; unknown ID alert  
-
----
-
-## 8. Encoding rules
-
-- `amountMinor` and all monetary fields: **strings**, pattern `^(0|-[1-9][0-9]*|[1-9][0-9]*)$`  
-- Never use binary float for money display math  
-- Supported sample currencies: USD, EUR, GBP; XYZ = unsupported  
-- `watchlistMatch: null` = none; `checker: null` = missing  
-
----
-
-## 9. Reason code dictionary
+### Reason code dictionary
 
 | Code | Typical decision |
 |---|---|
@@ -189,100 +369,82 @@ Fraud bands (display only): `<4000` LOW · `4000–6999` REVIEW (`FRD-002`) · `
 | LIQ-001 / EXP-001 | HELD |
 | APR-001 | REJECTED |
 | APR-002 | HELD |
-| CUT-001 | MANUAL_REVIEW / next-window |
+| CUT-001 | MANUAL_REVIEW |
 | AUD-001 | Integrity failure |
 
 ---
 
-## 10. Golden payments (must match §19)
+## Test plan (ADO Test Cases)
 
-| paymentId | decision | ccy | amountMinor | key reasons |
-|---|---|---|---:|---|
-| PAY000001 | RELEASE_CANDIDATE | USD | 125000 | OK-001 |
-| PAY000002 | MANUAL_REVIEW | USD | 500000 | FRD-002, DUP-002 · ALIAS · score 4500 |
-| PAY000003 | HELD | EUR | 2500000 | LIQ-001, FRD-001 · score 8200 · liquidityOk false |
-| PAY000004 | REPAIR_REQUIRED | XYZ | 10000 | VAL-002 |
-| PAY000005 | REJECTED | USD | 75000 | DUP-001, APR-001 · same actor |
-| PAY000006 | MANUAL_REVIEW | GBP | 330000 | WLS-002 · SIMILARITY |
-
-Overview counts: Total **6** · RC **1** · MR **2** · Repair **1** · Rejected **1** · Held **1**
-
----
-
-## 11. Accessibility
-
-Skip link; labeled controls; keyboard nav + Enter/Space on rows; visible focus; contrast; `role="alert"` errors; visible labels (not placeholder-only); empty states; narrow-screen stack/scroll.
-
----
-
-## 12. Security
-
-In-memory/local data only; no secrets; fictional IDs only; no real bank/sanctions claims; lookup must not read filesystem; if CSV export added, neutralize cells starting with `= + - @`.
+| Test Case ID | Title | Steps (summary) | Expected | Maps to |
+|---|---|---|---|---|
+| TC-AT-01 | Overview counts | Open S01 | Counts 6/1/2/1/1/1 | LS-US-1201 |
+| TC-AT-02 | Queue lists six | Open S02 | PAY000001–006 | LS-US-1202 |
+| TC-AT-03 | Baseline detail | Open PAY000001 | RELEASE_CANDIDATE, 125000, USD | LS-US-1301 |
+| TC-AT-04 | Filter HELD | Filter HELD | Only PAY000003 | LS-US-1202 |
+| TC-AT-05 | Fraud hold | PAY000003 Fraud | Score 8200, FRD-001 | LS-US-1302 |
+| TC-AT-06 | Watchlist ambiguity | PAY000006 Watchlist | SIMILARITY, WLS-002, not cleared | LS-US-1303 |
+| TC-AT-07 | SoD reject | PAY000005 Approvals | sameActor, REJECTED, APR-001 | LS-US-1304 |
+| TC-AT-08 | Unsupported CCY | PAY000004 | REPAIR_REQUIRED, XYZ, VAL-002 | LS-US-1304 |
+| TC-AT-09 | Recon no FX | Open S09 | USD/EUR/GBP only | LS-US-1401 |
+| TC-AT-10 | Audit chain | Open S10 | zeros → linked digests | LS-US-1402 |
+| TC-AT-11 | Disclaimer | Visit all views | Disclaimer present | LS-US-1102 |
+| TC-AT-12 | Empty filter | Filter zero-match | Empty state | LS-US-1202 |
+| TC-AT-13 | Unknown ID | Lookup bad ID | Alert, no fabricate | LS-US-1301 |
+| TC-AT-14 | Keyboard open | Focus row, Enter | Detail opens | LS-US-1202 / 1501 |
+| TC-AT-15 | No invented rules | Review UI fields | Only PRD/APP_DATA | LS-US-1502 |
 
 ---
 
-## 13. Validation (UI)
+## Risks & dependencies
 
-No invented records; exact decision enums; unknown ID errors; ALIAS/SIMILARITY never silent-clear; no FX grand total; client filter over `APP_DATA` only.
-
----
-
-## 14. Acceptance tests (AT-01…AT-15)
-
-| ID | Expected |
-|---|---|
-| AT-01 | Overview counts match §10 |
-| AT-02 | Queue lists PAY000001–PAY000006 |
-| AT-03 | PAY000001 → RELEASE_CANDIDATE, 125000, USD |
-| AT-04 | Filter HELD → only PAY000003 |
-| AT-05 | PAY000003 fraud score 8200, FRD-001 |
-| AT-06 | PAY000006 SIMILARITY, WLS-002, not cleared |
-| AT-07 | PAY000005 sameActor, REJECTED, APR-001 |
-| AT-08 | PAY000004 REPAIR_REQUIRED, XYZ, VAL-002 |
-| AT-09 | Recon USD/EUR/GBP separate; no FX total |
-| AT-10 | Audit first previousDigest 64 zeros; chain linked |
-| AT-11 | Disclaimer every view |
-| AT-12 | Empty filter → empty state |
-| AT-13 | Unknown ID → alert |
-| AT-14 | Keyboard open a queue row |
-| AT-15 | No invented rules/fields beyond this PRD |
+| ID | Type | Description | Mitigation |
+|---|---|---|---|
+| RISK-01 | Scope | Model invents finance rules | Hard rules + TC-AT-15 |
+| RISK-02 | Data | Float money display | String minor units only |
+| RISK-03 | Compliance | Looks like real sanctions UI | Synthetic disclaimer + copy |
+| DEP-01 | Data | APP_DATA embedded below | Paste-file self-contained |
+| DEP-02 | Optional | Local harness / engine gates | RC-B / RC-C |
 
 ---
 
-## 15. Tech shape for Studio build
+## Traceability matrix (summary)
 
-- Single-page app (HTML/CSS/JS or framework of Studio’s choice)  
-- `const APP_DATA = { ... }` from §19  
-- No backend required for Studio preview  
-- Optional: document Option B/C in an in-app “Run options” drawer  
-
----
-
-## 16. Master instruction (same file)
-
-Build a **functional, runnable** LedgerShield Payment Risk Operations Console. Embed §19 as `APP_DATA`. Implement all 10 views with working navigation, filter, detail lookup, and evidence tabs. Match golden decisions exactly. Show the synthetic disclaimer always. Do not invent finance rules. Deliver preview-ready UI that passes AT-01…AT-15 when exercised manually.
+| Requirement / Story | Screens | Test Cases |
+|---|---|---|
+| LS-US-1101/1102 | All | TC-AT-11 |
+| LS-US-1201 | S01 | TC-AT-01 |
+| LS-US-1202 | S02 | TC-AT-02,04,12,14 |
+| LS-US-1301–1304 | S03–S08 | TC-AT-03,05,06,07,08,13 |
+| LS-US-1401/1402 | S09–S10 | TC-AT-09,10 |
+| LS-US-1501/1502 | All | TC-AT-14,15 |
 
 ---
 
-## 17. Document control
+## Studio build instruction (PBI implementation note)
 
-| Version | Date | Notes |
+**Title:** Implement LS-EPIC-1000 functional console  
+
+Build a **functional, runnable** LedgerShield Payment Risk Operations Console implementing Features LS-FEAT-1100…1600. Embed APP_DATA below as `const APP_DATA = {…}`. Wire navigation, filter, lookup, and evidence tabs. Match golden decisions exactly. Always show synthetic disclaimer. Do not invent finance rules. Deliver Preview/Run-ready UI that satisfies TC-AT-01…TC-AT-15.
+
+**Tech notes:** SPA (HTML/CSS/JS or Studio framework); no backend required for RC-A; optional Help drawer for RC-A/B/C.
+
+---
+
+## Document control
+
+| Version | Date | Authoring note |
 |---|---|---|
 | 1.0.0 | 2026-07-26 | Initial AI Studio PRD pack |
-| **2.0.0** | 2026-07-26 | **Paste-ready functional-app PRD** with Run options (Studio / harness / engine gates) and embedded SAMPLE-DATA |
+| 2.0.0 | 2026-07-26 | Functional-app paste PRD + run options |
+| **3.0.0** | 2026-07-26 | **ADO-style** Epic/Feature/User Story/AC/Test Cases + RC-A/B/C |
+
+**Repo companions (optional when this file is pasted alone):**  
+`SAMPLE-DATA.json`, `GOLDEN-RESULTS.json`, `test-package/`, `scripts/build.ps1|test.ps1|check.ps1`
 
 ---
 
-## 18. Companion paths (repo; optional if this file alone is pasted)
-
-- `ai-studio-handoff/SAMPLE-DATA.json` (same as §19)  
-- `ai-studio-handoff/GOLDEN-RESULTS.json`  
-- `test-package/` local harness  
-- `scripts/build.ps1|test.ps1|check.ps1`  
-
----
-
-## 19. Embedded APP_DATA (sole in-app data source — copy verbatim)
+## Data Contract — Embedded APP_DATA (sole in-app data source — copy verbatim)
 
 ```json
 {
@@ -579,4 +741,5 @@ Build a **functional, runnable** LedgerShield Payment Risk Operations Console. E
 }
 ```
 
-**END OF PASTE PRD**
+**END OF ADO-STYLE PASTE PRD**
+

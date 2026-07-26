@@ -49,3 +49,9 @@ cd ledgershield
 
 Record results in `participant-evidence/15-ai-studio-fidelity.md`.  
 Offline golden / paste PRD data remain authoritative — do not accept invented finance rules.
+
+
+## Latest paste PRD
+
+Use **AI-STUDIO-PASTE-PRD.md** (v3.0.0, Azure DevOps style: Epic/Feature/User Story/AC + Run configs RC-A/B/C).
+
