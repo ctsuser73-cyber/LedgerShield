@@ -3,13 +3,14 @@
 | Field | Value |
 |---|---|
 | Document ID | LS-PRD-AIS-001 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Audience | Google AI Studio Build mode |
 | Product | LedgerShield Payment Risk Operations Console |
 | Mode | Deterministic local sample-data prototype |
 | Classification | Synthetic training UI only — not a production payment system |
 | Contract version | `1.0` |
 | Scenario clock (UTC) | `2024-03-09T12:00:00.000Z` |
+| Prefer for paste | **`AI-STUDIO-PASTE-PRD.md` v2.0.0** (functional app + run options + embedded data) |
 
 > **Hard rule for the builder:** Use only this PRD’s schemas, sample records, validation rules, and golden results. Do **not** invent finance fields, business rules, regulatory claims, authentication, databases, live integrations, or network services.
 
@@ -601,6 +602,7 @@ the PRD exactly.
 
 | Version | Date | Notes |
 |---|---|---|
-| 1.0.0 | 2026-07-26 | Efficient AI Studio PRD with full screen, schema, golden, a11y, security, acceptance, and master prompt |
+| 1.0.0 | 2026-07-26 | Mission 1 baseline AI Studio PRD |
+| 1.1.0 | 2026-07-26 | Points builders to `AI-STUDIO-PASTE-PRD.md` v2.0.0 for functional Studio builds |
 
 **Companion files in this folder:** `SAMPLE-DATA.json`, `GOLDEN-RESULTS.json`, `MASTER-BUILD-PROMPT.md`

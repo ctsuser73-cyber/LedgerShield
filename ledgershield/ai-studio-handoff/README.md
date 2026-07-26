@@ -1,26 +1,51 @@
 # AI Studio Handoff Index
 
-Use these files in Google AI Studio Build mode.
+## Start here (paste into Google AI Studio)
 
-| File | Purpose |
-|---|---|
-| `PRD-GOOGLE-AI-STUDIO.md` | Full efficient PRD (screens, schemas, rules, a11y, acceptance) |
-| `MASTER-BUILD-PROMPT.md` | Paste-ready build prompt |
-| `SAMPLE-DATA.json` | Local synthetic dataset for all 10 views |
-| `GOLDEN-RESULTS.json` | Expected decisions/counts for fidelity checks |
-| `PRODUCT-SPEC.md` | Short product spec |
-| `UI-REQUIREMENTS.md` | UI must-haves |
-| `SCREEN-MAP.md` | Screen IDs and navigation |
-| `USER-FLOWS.md` | Primary analyst flows |
-| `DATA-SCHEMAS.md` | Schema summary |
-| `VALIDATION-RULES.md` | Display/validation constraints |
-| `ACCESSIBILITY.md` | A11y checklist |
-| `SECURITY-CONSTRAINTS.md` | Prototype security limits |
-| `ACCEPTANCE-TESTS.md` | AT-01…AT-15 |
+| Priority | File | Purpose |
+|---|---|---|
+| **1 — PASTE THIS** | **`AI-STUDIO-PASTE-PRD.md`** | **Self-contained PRD v2.0.0: functional runnable app + Run options + embedded SAMPLE-DATA** |
+| 2 | `MASTER-BUILD-PROMPT.md` | Short build instruction + run commands |
+| 3 | `SAMPLE-DATA.json` | Same dataset as paste PRD §19 (standalone file) |
+| 4 | `GOLDEN-RESULTS.json` | Fidelity expected outcomes |
+| — | `PRD-GOOGLE-AI-STUDIO.md` | Earlier detailed PRD (v1); prefer paste PRD for Studio builds |
 
-## Suggested Studio workflow
+Supporting specs: PRODUCT-SPEC, UI-REQUIREMENTS, SCREEN-MAP, USER-FLOWS, DATA-SCHEMAS, VALIDATION-RULES, ACCESSIBILITY, SECURITY-CONSTRAINTS, ACCEPTANCE-TESTS.
 
-1. Upload / paste `PRD-GOOGLE-AI-STUDIO.md` + `SAMPLE-DATA.json` + `GOLDEN-RESULTS.json`
-2. Paste `MASTER-BUILD-PROMPT.md` as the build instruction
-3. Manually verify AT-01…AT-15 against the generated app
-4. Record fidelity in `participant-evidence/15-ai-studio-fidelity.md`
+---
+
+## Run options
+
+### A — Google AI Studio (Build / preview)
+1. Open Google AI Studio Build mode  
+2. Paste **entire** `AI-STUDIO-PASTE-PRD.md`  
+3. Build → Preview/Run the interactive console  
+4. Verify AT-01…AT-15  
+
+### B — Local Playwright harness (functional reference)
+```powershell
+cd ledgershield\test-package
+npm install
+npm run install:browsers
+npm start
+# → http://127.0.0.1:4173
+npm test
+npm run test:positive
+npm run test:negative
+npm run test:regression
+```
+
+### C — Offline engine gates
+```powershell
+cd ledgershield
+.\scripts\build.ps1
+.\scripts\test.ps1
+.\scripts\check.ps1
+```
+
+---
+
+## Fidelity after Studio build
+
+Record results in `participant-evidence/15-ai-studio-fidelity.md`.  
+Offline golden / paste PRD data remain authoritative — do not accept invented finance rules.

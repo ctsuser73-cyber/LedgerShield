@@ -1,67 +1,52 @@
-Build a professional financial-operations prototype named LedgerShield
-(Payment Risk Operations Console).
+# Master build prompt — Google AI Studio
 
-CRITICAL CONSTRAINTS
-- Use ONLY the schemas, sample records, reason codes, and golden results
-  from the LedgerShield Google AI Studio PRD (LS-PRD-AIS-001) and the
-  companion files SAMPLE-DATA.json and GOLDEN-RESULTS.json.
-- Do NOT invent financial fields, business rules, thresholds, regulatory
-  claims, authentication, databases, integrations, or network services.
-- Deterministic local sample-data mode only.
-- State prominently on every screen: "Synthetic data only. Not a
-  production payment system."
-- Never connect to real banks, payment rails, watchlists, or regulators.
-- Preserve currency codes and minor-unit amounts as strings. Never use
-  binary floating point for money. Never combine currencies (no FX total).
+**Primary input:** paste the entire file  
+`ledgershield/ai-studio-handoff/AI-STUDIO-PASTE-PRD.md`  
+(version 2.0.0 — functional app with run options + embedded APP_DATA).
 
-CREATE THESE 10 VIEWS
-1. Executive risk overview
-2. Payment operations queue
-3. Payment detail
-4. Fraud-risk explanation
-5. Synthetic watchlist review
-6. Transaction-monitoring alerts
-7. Liquidity and exposure
-8. Approval exceptions
-9. Reconciliation
-10. Audit timeline
+---
 
-DECISION LABELS (exact)
-RELEASE_CANDIDATE, MANUAL_REVIEW, REPAIR_REQUIRED, REJECTED, HELD
-Render each with a distinct badge. Show reason codes and evidence.
+## Short prompt (if Studio needs a one-shot instruction)
 
-GOLDEN COUNTS
-Total 6; Release candidate 1; Manual review 2; Repair required 1;
-Rejected 1; Held 1.
+```text
+Build a FUNCTIONAL, RUNNABLE multi-view web app named LedgerShield
+(Payment Risk Operations Console) using ONLY AI-STUDIO-PASTE-PRD.md.
 
-INCLUDE THE SIX GOLDEN PAYMENTS
-PAY000001 RELEASE_CANDIDATE USD 125000 OK-001
-PAY000002 MANUAL_REVIEW USD 500000 FRD-002,DUP-002 watchlist ALIAS score 4500
-PAY000003 HELD EUR 2500000 LIQ-001,FRD-001 score 8200 liquidityOk false
-PAY000004 REPAIR_REQUIRED XYZ 10000 VAL-002
-PAY000005 REJECTED USD 75000 DUP-001,APR-001 maker=checker USER_MAKER_05
-PAY000006 MANUAL_REVIEW GBP 330000 WLS-002 watchlist SIMILARITY
+Embed section 19 JSON as const APP_DATA — sole data source.
+Wire all 10 views with working nav, queue filter, payment lookup,
+and Fraud/Watchlist/Monitoring/Liquidity/Approvals tabs.
 
-WIRE DETAIL TABS FROM SAMPLE-DATA.json
-- Fraud explanations with factor tables and bands LOW/REVIEW/HOLD
-- Watchlist evidence (never silently clear ALIAS/SIMILARITY)
-- Monitoring alerts ALT-001 / ALT-002 with empty states otherwise
-- Liquidity panels for PAY000001 (ok) and PAY000003 (LIQ-001 fail)
-- Approval exceptions including APR-001 same-actor on PAY000005
+Decisions (exact): RELEASE_CANDIDATE, MANUAL_REVIEW, REPAIR_REQUIRED,
+REJECTED, HELD. Show reason codes and evidence. Never invent finance
+rules. Always show: "Synthetic data only. Not a production payment system."
 
-RECONCILIATION
-USD / EUR / GBP separate panels. Banner: "Totals remain currency-specific.
-No cross-currency rollup."
+Preserve amountMinor as strings. No cross-currency totals.
+Pass AT-01…AT-15 when exercised in Preview/Run.
+```
 
-AUDIT
-AUD000001 previousDigest = 64 zeros; AUD000002 previousDigest equals
-AUD000001 currentDigest.
+---
 
-UX / A11Y
-Accessible labels, keyboard navigation, visible focus, readable contrast,
-empty states, error states, narrow-screen behavior. Brand name LedgerShield
-must be hero-level. Ops teal/slate visual language; avoid generic purple
-gradients and cream-serif clichés.
+## Run options (for humans)
 
-Deliver a polished multi-view console with in-memory JSON data matching
-the PRD and SAMPLE-DATA.json exactly.
+### A — Google AI Studio
+Paste `AI-STUDIO-PASTE-PRD.md` → Build → Preview/Run.
+
+### B — Local harness
+```powershell
+cd ledgershield\test-package
+npm install
+npm start
+# http://127.0.0.1:4173
+npm test
+npm run test:positive
+npm run test:negative
+npm run test:regression
+```
+
+### C — Offline engine gates
+```powershell
+cd ledgershield
+.\scripts\build.ps1
+.\scripts\test.ps1
+.\scripts\check.ps1
+```
